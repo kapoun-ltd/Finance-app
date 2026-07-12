@@ -277,8 +277,12 @@
    TRANSACTION LIST
 ================================ */
 
+h2{
+    color: #111827;
+}
+
 .transaction-listing {
-    background: #E6AF00;
+    background: #eff1ed;
 
     border-radius: 24px;
 
@@ -328,7 +332,7 @@
 }
 
 .transaction-listing tbody tr:hover {
-    background: #f9fafb;
+    background: #5dd677;
 }
 
 /* AI Container Card */
