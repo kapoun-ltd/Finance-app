@@ -87,4 +87,21 @@ export const deletetransaction = async (transactionId) => {
     return true;
 };
 
+// updateTransaction
+export const updateTransaction = async (transactionId, updatedData) => {
+    const {data: {user} } = await supabase.auth.getUser();
 
+    const {error} = await supabase
+        .from("transactions")
+        .update(updatedData)
+        .eq("id", transactionId)
+        .eq("user_id", user.id);
+
+    if (error) {
+        toast.error(`Error updating transaction: ${error.message}`);
+        return false;
+    }
+
+    toast.success("Transaction updated successfully!");
+    return true;
+};

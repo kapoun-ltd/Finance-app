@@ -17,18 +17,18 @@ const Portfolio = () => {
 
     // --- Derived values from your actual fields ---
     const income = transactions
-        .filter(t => t.type === "income")
+        .filter(t => t.type === "Income")
         .reduce((sum, t) => sum + Number(t.amount), 0)
 
     const expenses = transactions
-        .filter(t => t.type === "expense")
+        .filter(t => t.type === "Expense")
         .reduce((sum, t) => sum + Number(t.amount), 0)
 
-    const netWorth = income - expenses
+    const netWorth = income - expenses;
 
     // Group expenses by category
     const byCategory = transactions
-        .filter(t => t.type === "expense")
+        .filter(t => t.type === "Expense")
         .reduce((acc, t) => {
             acc[t.category] = (acc[t.category] || 0) + Number(t.amount)
             return acc
