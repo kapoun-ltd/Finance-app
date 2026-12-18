@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import supabase from '../services/supabase';
 import "./Profile.css";
 import Sidebar from '../components/Sidebar';
 import useRegistration from "../Api/user";

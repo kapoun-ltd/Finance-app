@@ -76,3 +76,21 @@ export const addBudget = async (budgetData) => {
     return data;
 };
 
+
+const deleteBudget = async (budgetId) => {
+
+    const { data, error } = await supabase
+        .from("budget")
+        .delete()
+        .eq("id", budgetId)
+        .eq("user_id", (await supabase.auth.getUser()).data.user.id);
+        
+    if (error) {
+        console.error("Delete budget error:", error);
+        return null;
+    }
+    toast.info("Budget deleted successfully!");
+
+    return data;
+}
+
