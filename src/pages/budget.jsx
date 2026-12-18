@@ -15,7 +15,7 @@ export function BudgetCard({ category = "Uncategorized", spent = 0, limit = 1 })
     const isOverBudget = safeSpent > safeLimit;
 
     return (
-        <Box sx={{ mb: 3, p: 2, borderRadius: 2, bgcolor: '#fff' }}>
+        <Box sx={{ mb: 3, p: 2, borderRadius: 2, bgcolor: '#ffff' }}>
             <Typography variant="h6">{category}</Typography>
 
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>

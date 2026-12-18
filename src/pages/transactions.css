@@ -1,20 +1,42 @@
+
+:root {
+  /* Primary palette */
+  --primary-green: #146B45;
+  --deep-green: #145A3A;
+  --dark-green: #0B3D2A;
+  --gold: #D4AF37;
+  --white: #FFFFFF;
+
+  /* Supporting palette */
+  --light-green: #E8F3ED;
+  --light-gold: #F8F1DC;
+  --background: #F7FAF7;
+
+  /* Text */
+  --text-primary: #202B25;
+  --text-secondary: #7A857E;
+
+  /* UI elements */
+  --border-color: #E4EBE5;
+  --card-background: #FFFFFF;
+  --success: #146B45;
+  --warning: #D4AF37;
+}
+
+
+
 /* ================================
    MAIN CONTAINER
 ================================ */
 
 .container {
     flex-grow: 1;
-
     min-height: 100vh;
-
     margin-left: 180px;
-
     padding: 30px;
-    background: #111827;
-
+    background: var(--background);
     display: flex;
     flex-direction: column;
-    
     gap: 24px;
     overflow-x: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -35,7 +57,7 @@
 .transaction-title-container h1 {
     font-size: 32px;
     font-weight: 700;
-    color: #111827;
+    color: #146B45;
 }
 
 /* ================================
@@ -52,8 +74,7 @@
     border: none;
     padding: 12px 20px;
     border-radius: 14px;
-    background: #348ECF;
-    color: white;
+    color: var(--white);
 
     font-weight: 600;
 
@@ -63,6 +84,14 @@
 
     box-shadow:
         0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.add {
+    background-color: var(--success);
+}
+
+.delete {
+    background-color: var(--warning);
 }
 
 .transaction-btn-container button:hover {
@@ -90,8 +119,8 @@
 .transaction-balance-container,
 .transaction-expense-container,
 .transaction-income-container {
-    background: transparent;
-    border: #0b65bf 1px solid;
+    background: var(--card-background);
+    border: var(--border-color) 1px solid;
     border-radius: 24px;
     padding: 24px;
     box-shadow:
@@ -122,7 +151,7 @@
 .expense-label,
 .balance-label {
     font-weight: 1000;
-    color: #6b7280;
+    color: var(--text-primary);
     margin-bottom: 12px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     width: 200px;
@@ -142,19 +171,19 @@
 }
 
 .net-balance {
-    color: #16a34a;
+    color: var(--success);
 }
 
 .income-value {
-    color: #2563eb;
+    color: var(--primary-green);
 }
 
 .investment-value {
-    color: #f59e0b;
+    color: var(--gold);
 }
 
 .expense-value {
-    color: #dc2626;
+    color: var(--warning);
 }
 
 /* ================================
@@ -162,7 +191,7 @@
 ================================ */
 
 .transaction-container {
-    background: white;
+    background: var(--background);
 
     border-radius: 24px;
 
@@ -180,13 +209,13 @@
 
 .transaction-form-title {
     margin-bottom: 24px;
-    color: black;
+    color: var(--text-primary);
 }
 
 .transaction-form-title-label {
     font-size: 26px;
     font-weight: 700;
-    color: #111827;
+    color: var(--text-primary);
 }
 
 /* ================================
@@ -278,11 +307,11 @@
 ================================ */
 
 h2{
-    color: #111827;
+    color: var(--text-primary);
 }
 
 .transaction-listing {
-    background: #eff1ed;
+    background: var(--background);
 
     border-radius: 24px;
 
@@ -304,11 +333,11 @@ h2{
 }
 
 .transaction-listing thead {
-    background: #111827;
+    background: var(--background);
 }
 
 .transaction-listing th {
-    color: white;
+    color: var(--text-primary);
 
     padding: 18px;
 
@@ -324,7 +353,7 @@ h2{
     border-bottom:
         1px solid #e5e7eb;
 
-    color: #374151;
+    color: var(--text-primary);
 }
 
 .transaction-listing tr {
@@ -332,7 +361,7 @@ h2{
 }
 
 .transaction-listing tbody tr:hover {
-    background: #5dd677;
+    background: var(--deep-green);
 }
 
 /* AI Container Card */
@@ -345,7 +374,7 @@ h2{
     padding: 24px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
-    color: #1e293b;
+    color: var(--text-primary);
 }
 
 
@@ -357,7 +386,7 @@ h2{
 /* Title styling */
 .ai-card h2 {
     font-size: 1.4rem;
-    color: #1e293b;
+    color: var(--text-primary);
     margin-top: 0;
     margin-bottom: 12px;
     font-weight: 600;
@@ -368,8 +397,8 @@ h2{
 
 /* Custom overlay style just for the AI Action Button */
 .trans-btn.ai-btn {
-    background-color: #9596cd;
-    color: white;
+    background-color: var(--background);
+    color: var(--text-primary);
     border: none;
     padding: 10px 18px;
     font-size: 0.95rem;
@@ -381,7 +410,7 @@ h2{
 }
 
 .trans-btn.ai-btn:hover {
-    background-color: #4f46e5;
+    background-color: var(--background);
     box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
@@ -393,11 +422,11 @@ h2{
 .ai-insight-text {
     font-size: 1rem;
     line-height: 1.6;
-    color: #0b65bf;
+    color: var(--deep-green);
     background-color: #f8fafc;
     border-radius: 8px;
     padding: 16px;
-    border: 1px dashed #cbd5e1;
+    border: 1px dashed var(--border-color);
     white-space: pre-line;
     margin: 0;
 }
@@ -408,7 +437,7 @@ h2{
     left: 50%;
     transform: translate(-50%, -50%);
 
-    background: white;
+    background: var(--background);
     padding: 25px;
     border-radius: 10px;
 
@@ -426,7 +455,7 @@ h2{
 .transaction-form select {
     padding: 10px;
     border-radius: 6px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border-color);
     outline: none;
     font-size: 14px;
 }
@@ -435,15 +464,15 @@ h2{
 .transaction-form select:focus {
     border-color: #2563eb;
     box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
-    background: white;
+    background: var(--background);
 }
 
 .transaction-form button {
     border: none;
     padding: 12px 20px;
     border-radius: 6px;
-    background: linear-gradient(135deg, #16a34a, #4ade80);
-    color: white;
+    background: var(--background);
+    color: var(--text-primary);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -468,6 +497,8 @@ h2{
 
     .transaction-btn-container {
         width: 100%;
+        display: flex;
+        justify-content: flex-end;
         
     }
 

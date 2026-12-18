@@ -203,49 +203,90 @@ function Transactions() {
     
 // handle transaction form visibility
 
-const handleOpen = () => {
-    setTransactionFormVisible(true);
-};
+            const handleOpen = () => {
+                setTransactionFormVisible(true);
+            };
 
-const handleClose = () => {
-    setTransactionFormVisible(false);
-};
+            const handleClose = () => {
+                setTransactionFormVisible(false);
+            };
 
-const modalStyle = {
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: 400,
-        bgcolor: 'background.paper',
-        boxShadow: 24,
-        p: 4,
-        borderRadius: '16px',
-        outline: 'none'
-    };
+            const modalStyle = {
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    width: 400,
+                    bgcolor: 'background.paper',
+                    boxShadow: 24,
+                    p: 4,
+                    borderRadius: '16px',
+                    outline: 'none'
+                };
 
 
     return (
         <div className='transaction-main-container'>
             <Sidebar />
             <div className='container'>
-                <div className="transaction-btn-container">
-                        <input
-  type="file"
-  id="import-input"
-  accept=".xlsx, .xls, .csv"
-  style={{ display: 'none' }}
-  onChange={importFromExcel}
-/>
+            <div className="transaction-btn-container">
+            <input
+                type="file"
+                id="import-input"
+                accept=".xlsx, .xls, .csv"
+                style={{ display: 'none' }}
+                onChange={importFromExcel}
+            />
+                
+                   <Button
+                className="delete"
+                variant="contained"
+                onClick={handleOpen}
+                sx={{
+                    backgroundColor: '#2db44c',
+                    color: '#FFFFFF',
+                    '&:hover': {
+                        backgroundColor: '#1b54c6',
+                    },
+                    borderRadius: '8px',
+                    textTransform: 'none',
+                    fontWeight: 600,
+                    padding: '8px 20px',
+                        }}
+                    >
+                        Add
+                    </Button>
 
-<button
-  className="trans-btn"
-  onClick={() => document.getElementById('import-input').click()}
->
-  Import
-</button>
-                        <button onClick={() => exportToExcel(transactions)} className="trans-btn">Export</button>   
-                    </div>
+                <Button
+                className="delete"
+                variant="contained"
+                // onClick={handleOpen}
+                sx={{
+                    backgroundColor: '#cd2c2c',
+                    color: '#FFFFFF',
+                    '&:hover': {
+                        backgroundColor: '#0B3D2A',
+                    },
+                    borderRadius: '8px',
+                    textTransform: 'none',
+                    fontWeight: 600,
+                    padding: '8px 20px',
+                        }}
+                    >
+                        Delete
+                    </Button>
+                
+                
+                    <button
+                    className="trans-btn"
+                    onClick={() => document.getElementById('import-input').click()}
+                    >
+                    Import
+                    </button>
+                        <button onClick={() => exportToExcel(transactions)} className="trans-btn">Export</button>
+                           
+                </div>
+                    
                 <div className="transaction-title-container">
                     
                     <div className="transaction-balance-all-container">
@@ -275,13 +316,7 @@ const modalStyle = {
                 <div className='transaction-mini-container'>
                     <div className='transaction-form'>
                        
-                          <Button
-                                variant="contained"
-                                color="primary"
-                                onClick={handleOpen}
-                                 >
-                                Add Transaction
-                         </Button>
+            
                      </div>
 
             <Modal
