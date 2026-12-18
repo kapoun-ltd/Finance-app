@@ -14,7 +14,7 @@
 
   --bg: #f5f7fb;
   --card: #ffffff;
-  --text: #111827;
+  --text: #2a62d9;
   --muted: #6b7280;
 
   --shadow:
@@ -31,9 +31,16 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: #0f172a;
     min-height: 100vh;
-    padding: 1.5rem 0;
+    padding: 1rem 0;
     color: white;
     margin-left: 180px;
+}
+
+.portfolio-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: white;
 }
 
 /* =========================================
@@ -43,7 +50,7 @@
     box-sizing: border-box;
     width: 100%;
     max-width: 1080px;
-    margin: 2rem auto;
+    margin: 1rem auto;
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -69,7 +76,7 @@
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
-    padding: 1.5rem;
+    padding: 1rem;
 }
 
 .info-header {
@@ -78,7 +85,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.45);
+    color: white;
     margin-bottom: 1rem;
 }
 

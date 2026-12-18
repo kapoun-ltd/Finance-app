@@ -49,7 +49,7 @@ const Portfolio = () => {
 
     return (
         <div className="portfolio-container">
-            <h2 className="portfolio-title">Portfolio Overview</h2>
+            <label className="portfolio-title">Portfolio Overview</label>
 
             <div className="portfolio-grid">
 

@@ -7,7 +7,9 @@ import { fetchTransactions } from "../Api/transaction";
 import { getActiveGoals, addGoal , deleteGoal } from "../Api/goals";
 import { getActiveBudget } from "../Api/budget";
 import { updatepassword } from "../Api/updatepassword";
-import { toast } from "react-toastify";         
+import { toast } from "react-toastify";     
+import portfolio from './potfolio';    
+import Portfolio from './potfolio';
 
 
 function Profile() {
@@ -173,7 +175,6 @@ function Profile() {
 
                 
                 <h1 className="profile-header">My Profile</h1>
-
                 <div className='console-profile'>
                     <label className='info-header'>Personal Information</label>
                     <div className='profile-info-console'>
@@ -190,6 +191,7 @@ function Profile() {
                             <label>Phone: {phone}</label>
                         </div>
                     </div>
+                    <Portfolio />
                 </div>
 
           

@@ -34,7 +34,7 @@ const Expense = () => {
 
     return (
         <div className="spending-panel">
-            <h2>Spending</h2>
+            <h2>Recent Expenses</h2>
             {expenses.length === 0 ? (
                 <p>No expenses yet.</p>
             ) : (

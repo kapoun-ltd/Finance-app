@@ -13,7 +13,7 @@ import useRegistration from '../Api/user';
 import Budget from '../pages/budget';
 import supabase from '../services/supabase';
 import Expense from '../pages/Expence'
-import Portfolio from '../pages/potfolio';
+
 
 
 
@@ -137,10 +137,6 @@ const handleDeleteSelected = async () => {
           <div className='speeding-card'>
               <Expense />
                 
-          </div>
-
-          <div className='pendingBills-card'>
-             <Portfolio />
           </div>
 
         </div>
