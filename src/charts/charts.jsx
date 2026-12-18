@@ -38,8 +38,8 @@ function IncomeChart({ transactions = [] }) {
       <BarChart
         height={300}
         series={[
-          { data: monthlyIncome, label: 'Income', color: '#2e7d32' },
-          { data: monthlyExpense, label: 'Expense', color: '#d32f2f' },
+          { data: monthlyIncome, label: 'Income', color: '#146B45' },
+          { data: monthlyExpense, label: 'Expense', color: '#D4AF37' },
         ]}
         xAxis={[{ data: xAxisData }]}
       />

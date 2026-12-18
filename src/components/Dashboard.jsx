@@ -84,7 +84,7 @@ const handleDeleteSelected = async () => {
     <div>
       <Sidebar />
       <div className='dashboard-container'>
-        <label>Welcome back, {userName} </label>
+        <label className='intro-lable'>Welcome back, {userName} </label>
 
         {/* TOP CARDS */}
         <div className='main-dashboard'>

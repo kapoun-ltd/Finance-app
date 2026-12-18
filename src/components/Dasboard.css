@@ -1,40 +1,4 @@
 /* ================================
-   GLOBAL RESET
-================================ */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --primary: #2563eb;
-  --success: #16a34a;
-  --danger: #dc2626;
-  --warning: #f59e0b;
-
-  --bg: #f5f7fb;
-  --card: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-
-  --shadow:
-    0 4px 20px rgba(0, 0, 0, 0.08);
-
-  --radius: 24px;
-}
-
-body {
-  font-family: 'Poppins', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  
-}
-
-/* ================================
    DASHBOARD CONTAINER
 ================================ */
 
@@ -42,15 +6,11 @@ body {
   min-height: 100vh;
   margin-left: 140px;
   padding: 30px;
-  color: #bcc1cb;
+  color: #7A857E;
   display: flex;
   flex-direction: column;
   gap: 24px;
-
-  background: var(--bg);
-
-  transition: 0.3s ease;
-  background: #0f172a;
+  background:#F7FAF7;
 }
 
 /* ================================
@@ -61,6 +21,14 @@ body {
   font-size: 1.25rem;
   font-weight: 1000;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #7A857E;
+}
+
+.intro-lable{
+  font-size: 1.5rem;
+  font-weight: 1000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #202B25;
 }
 
 .card-console {
@@ -70,6 +38,7 @@ body {
 
   gap: 20px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
 }
 
 /* ================================
@@ -82,7 +51,6 @@ body {
   min-height: 180px;
   border-radius: var(--radius);
   padding: 24px;
-
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -101,22 +69,22 @@ body {
 
 .card-console-balance {
   background:
-   transparent;
-  color: var(--primary);
+   #FFFFFF;
+  color: #146B45;
   border: 1px solid #1a3776;
 }
 
 .card-console-balance-expense {
   background:
-  transparent;
-  color: var(--danger);
+  #FFFFFF;
+  color: #D4AF37;
    border: 1px solid #1a3776;
 }
 
 .card-console-balance-balance {
   background:
-    transparent;
-  color: var(--success);
+    #FFFFFF;
+  color: #0B3D2A;
   border: 1px solid #1a3776;
 }
 

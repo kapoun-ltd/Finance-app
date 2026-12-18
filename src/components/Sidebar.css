@@ -19,8 +19,7 @@
 
     gap: 12px;
 
-    background:
-        rgba(15, 23, 42, 0.85);
+    background:#145A3A;
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -55,7 +54,7 @@
     border-radius: 50%;
 
     background:
-        rgba(0, 200, 255, 0.18);
+        #146B45;
 
     filter: blur(100px);
 
@@ -105,7 +104,7 @@
         translateX(6px);
 
     background:
-        rgba(255,255,255,0.08);
+        #0B3D2A;
 
     border:
         1px solid rgba(0,200,255,0.20);
