@@ -246,7 +246,7 @@ function Transactions() {
                     backgroundColor: '#2db44c',
                     color: '#FFFFFF',
                     '&:hover': {
-                        backgroundColor: '#1b54c6',
+                        backgroundColor: '#0eec64',
                     },
                     borderRadius: '8px',
                     textTransform: 'none',
@@ -260,12 +260,12 @@ function Transactions() {
                 <Button
                 className="delete"
                 variant="contained"
-                // onClick={handleOpen}
+                // onClick={handleDelete}
                 sx={{
                     backgroundColor: '#cd2c2c',
                     color: '#FFFFFF',
                     '&:hover': {
-                        backgroundColor: '#0B3D2A',
+                        backgroundColor: '#f61414',
                     },
                     borderRadius: '8px',
                     textTransform: 'none',
@@ -276,16 +276,44 @@ function Transactions() {
                         Delete
                     </Button>
                 
-                
-                    <button
-                    className="trans-btn"
-                    onClick={() => document.getElementById('import-input').click()}
-                    >
-                    Import
-                    </button>
-                        <button onClick={() => exportToExcel(transactions)} className="trans-btn">Export</button>
-                           
-                </div>
+                    <Button
+                        className="delete"
+                        variant="contained"
+                        onClick={() => document.getElementById('import-input').click()}
+                        sx={{
+                            backgroundColor: '#e4c52c',
+                            color: '#FFFFFF',
+                            '&:hover': {
+                                backgroundColor: '#f4cf17',
+                            },
+                            borderRadius: '8px',
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            padding: '8px 20px',
+                                }}
+                            >
+                       Import
+                    </Button>
+
+                    <Button
+                        className="delete"
+                        variant="contained"
+                        onClick={() => exportToExcel(transactions)}
+                        sx={{
+                            backgroundColor: '#e4c52c',
+                            color: '#FFFFFF',
+                            '&:hover': {
+                                backgroundColor: '#e4c52c',
+                            },
+                            borderRadius: '8px',
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            padding: '8px 20px',
+                                }}
+                            >
+                       Export
+                    </Button>
+                    </div>
                     
                 <div className="transaction-title-container">
                     
@@ -295,9 +323,9 @@ function Transactions() {
                             <label className='net-balance'> {balance.toLocaleString()}</label>
                         </div>
 
-                        <div className="transaction-expense-container">
-                            <label className='expense-label'>Expense </label>
-                            <label className='expense-value'>{expenceTotal.toLocaleString()}</label>
+                        <div className="transaction-expense-container"> 
+                            <label className='expense-labe'>Expense </label>  
+                            <label className='expense-value'>{expenceTotal.toLocaleString()}</label>       
                         </div>
 
                         <div className="transaction-income-container">

@@ -101,90 +101,30 @@
         0 10px 20px rgba(37, 99, 235, 0.25);
 }
 
-/* ================================
-   BALANCE CARDS CONTAINER
-================================ */
-
 .transaction-balance-all-container {
-    display: grid;
+    display: flex;
     flex-direction: row;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-}
+    border-radius: 1rem;
 
-/* ================================
-   BALANCE CARDS
-================================ */
+}
 
 .transaction-balance-container,
 .transaction-expense-container,
+.transaction-income-container,
 .transaction-income-container {
-    background: var(--card-background);
-    border: var(--border-color) 1px solid;
-    border-radius: 24px;
-    padding: 24px;
-    box-shadow:
-        0 4px 20px rgba(0, 0, 0, 0.08);
-
-    min-height: 160px;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    transition: all 0.3s ease;
-    
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 1rem;
+    color: var(--text-secondary);
 }
 
-.transaction-balance-container:hover,
-.transaction-expense-container:hover,
-.transaction-income-container:hover {
-    transform: translateY(-5px);
 
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.1);
+
+.expense-labe {
+    font-size: 2rem;
 }
 
-/* ================================
-   CARD LABELS
-================================ */
-
-.investment-label,
-.expense-label,
-.balance-label {
-    font-weight: 1000;
-    color: var(--text-primary);
-    margin-bottom: 12px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    width: 200px;
-    height: fit-content;
-}
-
-/* ================================
-   VALUES
-================================ */
-
-.net-balance,
-.income-value,
-.investment-value,
-.expense-value {
-    font-weight: 700;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-.net-balance {
-    color: var(--success);
-}
-
-.income-value {
-    color: var(--primary-green);
-}
-
-.investment-value {
-    color: var(--gold);
-}
-
-.expense-value {
-    color: var(--warning);
-}
 
 /* ================================
    TRANSACTION FORM CONTAINER
@@ -514,7 +454,7 @@ h2{
         overflow-x: none;
         font-size: 5px;
         padding: 5px;
-
+      
     }
 
     .transaction-listing table {

@@ -1,4 +1,28 @@
 
+:root {
+  /* Primary palette */
+  --primary-green: #146B45;
+  --deep-green: #145A3A;
+  --dark-green: #0B3D2A;
+  --gold: #D4AF37;
+  --white: #FFFFFF;
+
+  /* Supporting palette */
+  --light-green: #E8F3ED;
+  --light-gold: #F8F1DC;
+  --background: #F7FAF7;
+
+  /* Text */
+  --text-primary: #202B25;
+  --text-secondary: #7A857E;
+
+  /* UI elements */
+  --border-color: #E4EBE5;
+  --card-background: #FFFFFF;
+  --success: #146B45;
+  --warning: #D4AF37;
+}
+
 .main-budget-container {
   display: grid;
 }
@@ -8,7 +32,6 @@
   flex-direction: row;
   gap: 24px;
   grid-template-columns: 2fr 1fr;
-  
 }
 
 
@@ -17,12 +40,11 @@
 ================================ */
 
 .budget-list-container {
-  background: #FFFFFF;
-  color: var(--text);
+  background: var(--card-background);
+  color: var(--text-secondary);
   border-radius: var(--radius);
   padding: 24px;
-
-  /* box-shadow: var(--shadow); */
+  box-shadow: var(--shadow);
 }
 
 .budget-list-container h3 {
