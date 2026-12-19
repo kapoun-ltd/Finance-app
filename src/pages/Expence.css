@@ -1,6 +1,31 @@
+:root {
+  /* Primary palette */
+  --primary-green: #146B45;
+  --deep-green: #145A3A;
+  --dark-green: #0B3D2A;
+  --gold: #D4AF37;
+  --white: #FFFFFF;
+
+  /* Supporting palette */
+  --light-green: #E8F3ED;
+  --light-gold: #F8F1DC;
+  --background: #F7FAF7;
+
+  /* Text */
+  --text-primary: #202B25;
+  --text-secondary: #7A857E;
+
+  /* UI elements */
+  --border-color: #E4EBE5;
+  --card-background: #FFFFFF;
+  --success: #146B45;
+  --warning: #D4AF37;
+}
+
+
 /* Spending Panel */
 .spending-panel {
-    background: #ffffff;
+    background: var(--card-background);
     border-radius: 12px;
     padding: 24px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -10,7 +35,7 @@
 .spending-panel h2 {
     font-size: 1.2rem;
     font-weight: 600;
-    color: #1a1a2e;
+    color: var(--text-secondary);
     margin-bottom: 16px;
     border-bottom: 2px solid #f0f0f0;
     padding-bottom: 10px;

@@ -67,8 +67,9 @@
 
   padding: 20px;
 
-  box-shadow: var(--shadow);
+  box-shadow: var(--light-green);
 
+  background-color: var(--card-background);
   
   gap: 18px;
 
