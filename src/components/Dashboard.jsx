@@ -13,6 +13,8 @@ import useRegistration from '../Api/user';
 import Budget from '../pages/budget';
 import supabase from '../services/supabase';
 import Expense from '../pages/Expence'
+import IncomeSpendingChart from "../charts/chart"
+import useTransaction from '../hooks/useTransactions'
 
 
 
@@ -145,25 +147,26 @@ const handleDeleteSelected = async () => {
         {/* CHARTS */}
         <div className="card-console-other-container">
           <div className="card-console-other">
-            <IncomeChart transactions={transactions} />
+            <IncomeSpendingChart transactions={transactions} />
           </div>
           <div className="pie-console">
             <PieChart
             transactions={transactions}
             settings={settings}
             />
+
           </div>
         </div>
 
         <div className="card-console-transaction-listing">
- <h1 className='transaction-listing-title'>Transaction Listing</h1>
+        <h1 className='transaction-listing-title'>Transaction Listing</h1>
 
-{loading ? (
-  <p>Loading transactions...</p>
-) : transactions.length === 0 ? (
-  <p>No transactions found.</p>
-) : (
-  <div className="transaction-listing-container">
+          {loading ? (
+            <p>Loading transactions...</p>
+          ) : transactions.length === 0 ? (
+            <p>No transactions found.</p>
+          ) : (
+            <div className="transaction-listing-container">
 
     {/* Delete bar - only shows when something is checked */}
     {selectedId.length > 0 && (
