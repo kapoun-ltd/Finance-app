@@ -117,6 +117,7 @@
     padding: 2rem;
     border-radius: 1rem;
     color: var(--text-secondary);
+    padding: 1rem;
 }
 
 
@@ -301,7 +302,7 @@ h2{
 }
 
 .transaction-listing tbody tr:hover {
-    background: var(--deep-green);
+    background: var(--card-background);
 }
 
 /* AI Container Card */
