@@ -7,6 +7,9 @@ const Expense = () => {
     const [error, setError] = useState(null)
     const [loading, setLoading] = useState(true)
 
+const toTitleCase = (str = "") =>
+  str.toLowerCase().replace(/(^|\s)\S/g, (char) => char.toUpperCase());
+
     const fetchExpenses = async () => {
         setLoading(true)
         const { data, error } = await supabase
@@ -40,7 +43,7 @@ const Expense = () => {
             ) : (
                 expenses.map((expense) => (
                     <div key={expense.id} className="expense-item">
-                        <span>{expense.description}</span>
+                        <span>{toTitleCase(expense.description)}</span>
                         <span>{expense.amount}</span>
                         <span>{new Date(expense.created_at).toLocaleDateString()}</span>
                     </div>

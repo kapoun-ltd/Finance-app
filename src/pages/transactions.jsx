@@ -42,6 +42,8 @@ function Transactions() {
         user_id: ""
     });
 
+    const toTitleCase = (str = "") =>
+  str.toLowerCase().replace(/(^|\s)\S/g, (char) => char.toUpperCase());
 
     const filteredTransactions = type
         ? transactions.filter((tx) => tx.type === type)
@@ -486,11 +488,11 @@ function Transactions() {
                                     {filteredTransactions.map((tx) => (
                                         <tr key={tx.id || tx._id}>
                                             <td>{new Date(tx.created_at || tx.date).toLocaleString()}</td>
-                                            <td>{tx.description || 'No description'}</td>
+                                            <td>{toTitleCase(tx.description) || 'No description'}</td>
                                             <td>{Number(tx.amount).toLocaleString()}</td>
-                                            <td>{tx.type}</td>
-                                            <td>{tx.account}</td>
-                                            <td>{tx.method}</td>
+                                            <td>{toTitleCase(tx.type)}</td>
+                                            <td>{toTitleCase(tx.account)}</td>
+                                            <td>{toTitleCase(tx.method)}</td>
                                         </tr>
                                     ))}
                                 </tbody>

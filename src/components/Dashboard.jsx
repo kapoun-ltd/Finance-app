@@ -31,6 +31,10 @@ function Dashboard() {
   const { userName, registrationData, loading: userLoading } = useRegistration();
 
 
+  const toTitleCase = (str = "") =>
+  str.toLowerCase().replace(/(^|\s)\S/g, (char) => char.toUpperCase());
+
+
   /* =========================================
       FETCH TRANSACTIONS
   ========================================= */
@@ -209,8 +213,8 @@ const handleDeleteSelected = async () => {
             <td>{tx.category}</td>
             <td>
               <span className={`transaction-type ${tx.type.toLowerCase()}`}>
-                {tx.type}
-              </span>
+              {toTitleCase(tx.type)}
+            </span>
             </td>
             <td>{new Date(tx.date).toLocaleDateString()}</td>
             <td>Ksh {Number(tx.amount).toLocaleString()}</td>
