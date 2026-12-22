@@ -14,6 +14,8 @@ import {
     Modal
 } from "@mui/material";
 
+import searchAndFilter from '../Api/searchAndFilter.js'
+
 function Transactions() {
     const [incomeTotal, setIncomeTotal] = useState(0);
     const [investmentTotal, setInvestmentTotal] = useState(0);
@@ -29,6 +31,7 @@ function Transactions() {
     const [category, setCategory] = useState("");
     const [open, setOpen] = useState(false);
     const[close, setClose] = useState(false);
+    const [query, setQuery] = useState("");
     const [transactionFormVisible, setTransactionFormVisible] = useState(false);
     // const [analyzeSpending, setAnalyzeSpending] = useState(false);
     const [formData, setFormData] = useState({
@@ -56,6 +59,14 @@ function Transactions() {
             [name]: value
         }));
     };
+
+    const handleOpen = () => setTransactionFormVisible(true);
+const handleClose = () => setTransactionFormVisible(false);
+const modalStyle = {
+  position: "absolute", top: "50%", left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400, maxWidth: "90%", bgcolor: "background.paper", p: 3, borderRadius: 2,
+};
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -202,29 +213,12 @@ function Transactions() {
   reader.readAsArrayBuffer(file);
 };
 
-    
-// handle transaction form visibility
 
-            const handleOpen = () => {
-                setTransactionFormVisible(true);
-            };
-
-            const handleClose = () => {
-                setTransactionFormVisible(false);
-            };
-
-            const modalStyle = {
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    width: 400,
-                    bgcolor: 'background.paper',
-                    boxShadow: 24,
-                    p: 4,
-                    borderRadius: '16px',
-                    outline: 'none'
-                };
+searchAndFilter(transactions, {
+  query: "lu",
+  searchKeys: ["title", "category"],
+  filters: { type: "expense", category: "food" },
+});
 
 
     return (
@@ -316,35 +310,34 @@ function Transactions() {
                        Export
                     </Button>
                     </div>
-                    
-                <div className="transaction-title-container">
-                    
-                    <div className="transaction-balance-all-container">
-                        <div className="transaction-balance-container">
-                            <label className='balance-label'>Balance </label>
-                            <label className='net-balance'> {balance.toLocaleString()}</label>
-                        </div>
-
-                        <div className="transaction-expense-container"> 
-                            <label className='expense-labe'>Expense </label>  
-                            <label className='expense-value'>{expenceTotal.toLocaleString()}</label>       
-                        </div>
-
-                        <div className="transaction-income-container">
-                            <label className='investment-label'>Investment </label>
-                            <label className='investment-value'>{investmentTotal.toLocaleString()}</label>
-                        </div>
-
-                        <div className="transaction-income-container">
-                            <label className='investment-label'>Saving </label>
-                            <label className='investment-value'>{savingTotal.toLocaleString()}</label>
-                        </div>
-                    </div>
-                    
-                </div>
                 
                 <div className='transaction-mini-container'>
                     <div className='transaction-form'>
+                        <div className="filer">
+                        <input
+                            type="search"
+                            placeholder="Search transactions..."
+                            value={query}
+                            onChange={(e) => setQuery(e.target.value)}
+                        />
+
+                        <select value={type} onChange={(e) => setType(e.target.value)}>
+                            <option value="">All Types</option>
+                            <option value="Income">Income</option>
+                            <option value="Expense">Expense</option>
+                            <option value="Saving">Saving</option>
+                            <option value="Investment">Investment</option>
+                        </select>
+
+                        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                            <option value="">All Categories</option>
+                            {[...new Set(transactions.map((tx) => toTitleCase(tx.category || "")).filter(Boolean))].map((c) => (
+                            <option key={c} value={c}>{c}</option>
+                            ))}
+                        </select>
+                        </div>
+
+                     
                        
             
                      </div>

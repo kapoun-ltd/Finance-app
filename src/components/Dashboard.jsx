@@ -17,8 +17,6 @@ import IncomeSpendingChart from "../charts/chart"
 import useTransaction from '../hooks/useTransactions'
 
 
-
-
 function Dashboard() {
   const [transactions, setTransactions] = useState([]);
   const [balance, setBalance] = useState(0);
