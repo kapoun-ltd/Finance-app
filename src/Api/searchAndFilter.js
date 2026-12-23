@@ -19,4 +19,4 @@ async function searchTransactions({ query, type, from, to, page = 0 }) {
   return { data, count };
 }
 
-export default c;
+export default searchTransactions;

@@ -346,6 +346,7 @@ useEffect(() => {
                             <option key={c} value={c}>{c}</option>
                             ))}
                         </select>
+                
                         </div>
 
                      
@@ -504,15 +505,6 @@ useEffect(() => {
                         </div>
                     )}
 
-                    <div className="ai-card">
-                    <h2>AI Insight</h2>
-                    <button onClick={getAISpendingAnalysis} className="trans-btn ai-btn">
-                     Ask AI Assistant
-                    </button>
-                    <p className="ai-insight-text">
-                     {insight || "No feedback generated yet. Click above to analyze."}
-                     </p>
-                    </div>
                 </div>
 
 </div>
