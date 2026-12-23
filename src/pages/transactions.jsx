@@ -14,7 +14,7 @@ import {
     Modal
 } from "@mui/material";
 
-import searchAndFilter from '../Api/searchAndFilter.js'
+import searchTransactions from '../Api/searchAndFilter.js'
 
 function Transactions() {
     const [incomeTotal, setIncomeTotal] = useState(0);
@@ -213,13 +213,24 @@ const modalStyle = {
   reader.readAsArrayBuffer(file);
 };
 
+useEffect(() => {
+        let ignore = false;
 
-searchAndFilter(transactions, {
-  query: "lu",
-  searchKeys: ["title", "category"],
-  filters: { type: "expense", category: "food" },
-});
+        const timer = setTimeout(async () => {
+            try {
+            const { data } = await searchTransactions({ query, type });
+            if (!ignore) setTransactions(data);
+            } catch (err) {
+            console.error(err);
+            if (!ignore) setError("Failed to search transactions.");
+            }
+        }, 300);
 
+        return () => {
+            ignore = true;
+            clearTimeout(timer);
+        };
+        }, [query, type]);
 
     return (
         <div className='transaction-main-container'>
