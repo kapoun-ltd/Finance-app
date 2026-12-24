@@ -372,6 +372,20 @@ h2{
     margin: 0;
 }
 
+.transaction-listing tbody tr {
+    cursor: pointer;
+}
+
+.transaction-listing tbody tr:hover td {
+    background-color: #f3f4f6;
+}
+
+.transaction-listing tbody tr.selected-row td {
+    background-color: #dbeafe;
+}
+
+
+
 .transaction-modal{
     position: absolute;
     top: 50%;

@@ -75,14 +75,30 @@ const handleSelect = (id) => {
   );
 };
 
-const handleDeleteSelected = async () => {
-  const success = await deletetransaction(selectedId);
+const [deleting, setDeleting] = useState(false);
 
-  if (success) {
-        setGoals((prev) => prev.filter((g) => g.id !== selectedGoalId));
-        setSelectedGoalId(null);
+const handleDelete = async () => {
+    if (!selectedId) return;
+    if (!window.confirm('Delete this transaction?')) return;
+
+    setDeleting(true);
+
+    const { data, error } = await supabase
+        .from('transactions')
+        .delete()
+        .eq('id', selectedId)
+        .select();
+
+    setDeleting(false);
+
+    if (error || !data?.length) {
+        alert(error?.message || 'Nothing was deleted. Check your RLS DELETE policy.');
+        return;
     }
-}
+
+    setTransactions((prev) => prev.filter((tx) => (tx.id || tx._id) !== selectedId));
+    setSelectedId(null);
+};
 
   return (
     <div>
@@ -174,8 +190,8 @@ const handleDeleteSelected = async () => {
     {selectedId.length > 0 && (
       <div className="bulk-action-bar">
         <span>{selectedId.length} selected</span>
-        <button onClick={handleDeleteSelected} className="delete-selected-btn">
-          Delete Selected
+        <button onClick={handleDelete} disabled={!selectedId || deleting}>
+        {deleting ? 'Deleting...' : 'Delete selected'}
         </button>
       </div>
     )}

@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import './transactions.css';
 import { toast } from "react-toastify";
 import Sidebar from '../components/Sidebar.jsx';
+import supabase from '../services/supabase';
 import * as XLSX from 'xlsx';
 import exportToExcel from './export.jsx'
-import { addTransaction, fetchTransactions } from "../Api/transaction";
+import { addTransaction, fetchTransactions , deletetransaction } from "../Api/transaction";
 import {
     Box,
     Typography,
@@ -32,6 +33,8 @@ function Transactions() {
     const [open, setOpen] = useState(false);
     const[close, setClose] = useState(false);
     const [query, setQuery] = useState("");
+    const [selectedId, setSelectedId] = useState(null);
+    const [deleting, setDeleting] = useState(false);
     const [transactionFormVisible, setTransactionFormVisible] = useState(false);
     // const [analyzeSpending, setAnalyzeSpending] = useState(false);
     const [formData, setFormData] = useState({
@@ -232,6 +235,35 @@ useEffect(() => {
         };
         }, [query, type]);
 
+
+        const handleSelect = (id) => {
+    // clicking the same row again unselects it
+    setSelectedId((prev) => (prev === id ? null : id));
+  };
+
+const handleDelete = async () => {
+    if (!selectedId) return;
+    if (!window.confirm('Delete this transaction?')) return;
+
+    setDeleting(true);
+
+    const { data, error } = await supabase
+        .from('transactions')
+        .delete()
+        .eq('id', selectedId)
+        .select();
+
+    setDeleting(false);
+
+    if (error || !data?.length) {
+        alert(error?.message || 'Nothing was deleted. Check your RLS DELETE policy.');
+        return;
+    }
+
+    setTransactions((prev) => prev.filter((tx) => (tx.id || tx._id) !== selectedId));
+    setSelectedId(null);
+};
+
     return (
         <div className='transaction-main-container'>
             <Sidebar />
@@ -267,7 +299,7 @@ useEffect(() => {
                 <Button
                 className="delete"
                 variant="contained"
-                // onClick={handleDelete}
+                onClick={handleDelete}
                 sx={{
                     backgroundColor: '#cd2c2c',
                     color: '#FFFFFF',
@@ -476,7 +508,7 @@ useEffect(() => {
                     </div>
 
                     {!loading && !error && (
-                        <div className='transaction-listing'>
+                        <div className='transaction-listing' >
                             <h2>Recent Transactions</h2>
                             <table>
                                 <thead>
@@ -490,17 +522,27 @@ useEffect(() => {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredTransactions.map((tx) => (
-                                        <tr key={tx.id || tx._id}>
-                                            <td>{new Date(tx.created_at || tx.date).toLocaleString()}</td>
-                                            <td>{toTitleCase(tx.description) || 'No description'}</td>
-                                            <td>{Number(tx.amount).toLocaleString()}</td>
-                                            <td>{toTitleCase(tx.type)}</td>
-                                            <td>{toTitleCase(tx.account)}</td>
-                                            <td>{toTitleCase(tx.method)}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
+    {filteredTransactions.map((tx) => {
+        const txId = tx.id || tx._id;
+        const isSelected = selectedId === txId;
+
+        return (
+            <tr
+                key={txId}
+                className={isSelected ? 'selected-row' : ''}
+                aria-selected={isSelected}
+                onClick={() => setSelectedId(isSelected ? null : txId)}
+            >
+                <td>{new Date(tx.created_at || tx.date).toLocaleString()}</td>
+                <td>{toTitleCase(tx.description) || 'No description'}</td>
+                <td>{Number(tx.amount).toLocaleString()}</td>
+                <td>{toTitleCase(tx.type)}</td>
+                <td>{toTitleCase(tx.account)}</td>
+                <td>{toTitleCase(tx.method)}</td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
                             </table>
                         </div>
                     )}
